@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ashbury House</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <div id="vignette"></div>
+      <div id="hurtFlash"></div>
+      <div id="hud">
+        <aside class="top-left panel">
+          <div class="brand">Ashbury House</div>
+          <div id="room">Bedroom</div>
+          <div id="day">Day 1/5</div>
+          <div id="lives">Lives: 3</div>
+          <div id="inventory">Holding: Empty</div>
+          <div class="meter-label">Noise</div>
+          <div class="meter"><span id="noiseFill"></span></div>
+          <div id="practice"></div>
+        </aside>
+
+        <aside class="objectives panel">
+          <div class="panel-title">Escape Route</div>
+          <ul id="objectiveList"></ul>
+        </aside>
+
+        <aside class="story panel">
+          <div class="panel-title">Case File</div>
+          <h3 id="storyTitle">Wake Quietly</h3>
+          <p id="storyText"></p>
+          <div id="storyHint"></div>
+        </aside>
+
+        <div class="top-right">
+          <button id="practiceToggle" type="button">Practice: Off</button>
+          <button id="restart" type="button">Restart</button>
+        </div>
+
+        <aside class="map panel">
+          <div class="panel-title">Floorplan</div>
+          <div class="map-grid">
+            <div class="map-room" data-room="Bedroom">Bedroom</div>
+            <div class="map-room" data-room="Main Hall">Main Hall</div>
+            <div class="map-room" data-room="Kitchen">Kitchen</div>
+            <div class="map-room" data-room="Passage">Passage</div>
+            <div class="map-room" data-room="Basement">Basement</div>
+          </div>
+          <div class="map-note">Blue route: bedroom to hall. Red route: basement and prison wing.</div>
+        </aside>
+
+        <div class="bottom-left panel">
+          <span>Threat:</span>
+          <strong id="threat">Patrolling</strong>
+        </div>
+
+        <div id="center">
+          <div id="reticle"></div>
+          <div id="prompt"></div>
+          <div id="message"></div>
+          <div id="subtitle"></div>
+        </div>
+
+        <div id="startPanel">
+          <div class="eyebrow">Original browser survival horror prototype</div>
+          <h1>Ashbury House</h1>
+          <p>
+            Mira disappeared while cataloging the estate. You wake in the room she described, and the front
+            door has been made into a puzzle.
+          </p>
+          <button id="start" type="button">Enter the House</button>
+          <div id="loading">Loading imported house and audio...</div>
+          <div class="controls">
+            WASD move · Mouse look · Shift run · C crouch · E interact · Q drop · F flashlight · J journal
+          </div>
+        </div>
+
+        <section id="journal" class="modal" hidden>
+          <div class="paper">
+            <button id="closeJournal" type="button" aria-label="Close journal">×</button>
+            <h2>Case Journal</h2>
+            <div id="journalBody"></div>
+          </div>
+        </section>
+
+        <section id="notePanel" class="modal" hidden>
+          <div class="paper note">
+            <button id="closeNote" type="button" aria-label="Close note">×</button>
+            <h2 id="noteTitle"></h2>
+            <p id="noteBody"></p>
+          </div>
+        </section>
+
+        <div id="endPanel" hidden>
+          <h2 id="endTitle"></h2>
+          <p id="endCopy"></p>
+          <button id="playAgain" type="button">Begin Again</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
